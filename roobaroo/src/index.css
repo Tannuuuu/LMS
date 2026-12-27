@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 /* Roobaroo mini LMS: light theme, phone first.
    Order: tokens, base, layout, components, screens, larger screens. */
 
@@ -7,6 +9,20 @@
   font-weight: 400 800;
   font-display: swap;
 }
+
+@font-face {
+  font-family: 'Urbanist';
+  src: url('/fonts/urbanist-latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+/* Makes the font-urbanist class work */
+@theme {
+  --font-urbanist: 'Urbanist', system-ui, sans-serif;
+}
+
+/* Styles below sit in layers so Tailwind classes always win over them. */
 
 /* ---------- Tokens ---------- */
 :root {
@@ -38,6 +54,7 @@
 }
 
 /* ---------- Base ---------- */
+@layer base {
 *,
 *::before,
 *::after {
@@ -81,72 +98,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .small { font-size: 0.875rem; }
 .icon { width: 20px; height: 20px; flex-shrink: 0; }
 
-/* ---------- Layout ----------
-   <div class="app"> <aside class="sidebar"/> <main class="main"/> </div>
-   The sidebar is a bottom tab bar on phones. */
-.app { min-height: 100svh; }
+} /* end base */
 
-.main {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 20px 16px 104px;
-}
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-
-.logo { width: auto; height: 32px; }
-
-.sidebar {
-  position: fixed;
-  inset: auto 0 0;
-  z-index: 10;
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-}
-
-.sidebar .logo { display: none; }
-
-.nav { display: flex; gap: 4px; }
-
-.nav-link {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  min-height: 48px;
-  padding: 6px;
-  border: 0;
-  border-radius: var(--radius-small);
-  background: none;
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.nav-link:hover { background: var(--bg); }
-.nav-link.active { background: var(--purple-light); color: var(--purple-dark); }
-
-.page-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
+@layer components {
+/* ---------- Layout ---------- */
 .stack { display: grid; gap: 16px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .between { justify-content: space-between; }
@@ -274,16 +229,27 @@ textarea.input { min-height: 96px; resize: vertical; }
 /* Empty state */
 .empty { padding: 32px 16px; text-align: center; color: var(--muted); }
 
-/* Pop-up form: use with <dialog class="modal"> */
-.modal {
-  width: min(480px, calc(100% - 32px));
-  padding: 20px;
-  border: 0;
-  border-radius: var(--radius);
-  box-shadow: 0 20px 50px rgb(30 32 36 / 20%);
+/* Pop-up form: a dark layer over the page with a white card in the middle */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgb(30 32 36 / 45%);
 }
 
-.modal::backdrop { background: rgb(30 32 36 / 45%); }
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 20px 50px rgb(30 32 36 / 20%);
+}
 
 /* Table. On phones each row becomes a block; set data-label on each td. */
 .table { width: 100%; border-collapse: collapse; }
@@ -309,11 +275,6 @@ textarea.input { min-height: 96px; resize: vertical; }
 .table .progress { width: 120px; }
 
 /* ---------- Screens ---------- */
-
-/* Login */
-.login { display: grid; place-items: center; min-height: 100svh; padding: 16px; }
-.login-card { width: 100%; max-width: 400px; padding: 24px; }
-.login .logo { height: 40px; }
 
 /* Module list */
 .module-row {
@@ -393,32 +354,10 @@ textarea.input { min-height: 96px; resize: vertical; }
 
 /* ---------- Desktop ---------- */
 @media (min-width: 960px) {
-  .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); }
-  .topbar { display: none; }
-  .main { width: 100%; padding: 32px; }
   h1 { font-size: 1.75rem; }
-
-  .sidebar {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    padding: 24px 16px;
-    border-top: 0;
-    border-right: 1px solid var(--border);
-  }
-
-  .sidebar .logo { display: block; margin: 0 8px 28px; }
-  .nav { flex-direction: column; }
-
-  .nav-link {
-    flex: none;
-    flex-direction: row;
-    gap: 12px;
-    padding: 10px 12px;
-    font-size: 0.9375rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+} /* end components */

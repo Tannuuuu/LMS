@@ -5,14 +5,7 @@
 
 export const assets = {
   logo: '/logo.svg',
-  logoWhite: '/logo-white.svg',
-  logoMark: '/logo-mark.svg',
-  icons: '/icons.svg', // <svg className="icon"><use href={`${assets.icons}#home`} /></svg>
 }
-
-export type IconName =
-  | 'home' | 'book' | 'video' | 'play' | 'file' | 'link' | 'upload' | 'user'
-  | 'users' | 'check' | 'clock' | 'alert' | 'message' | 'plus' | 'close' | 'logout'
 
 /* ---------- Types ---------- */
 
@@ -53,6 +46,14 @@ export type Module = {
   materials: Material[]
   recordingUrl: string | null // added by the admin after class
   assignment: { title: string; brief: string; dueAt: string } | null
+}
+
+// A link the admin adds to a module
+export type AddedLink = {
+  moduleId: string
+  type: 'class' | 'recording' | Material['type']
+  title: string // only used for materials
+  url: string
 }
 
 export type Attendance = {
