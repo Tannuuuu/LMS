@@ -1,5 +1,7 @@
 # Mini learning platform for roobaroo.ai
 
+**[Open the live site](https://mini-lms-rho.vercel.app)**
+
 A small LMS for a live online AI camp for students in Grades 8 to 12. It keeps one question clear for each person:
 
 | Login | Question it answers | What they can do |
