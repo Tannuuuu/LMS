@@ -1,29 +1,33 @@
-import { students, type Submission } from "../assets/assets"
+import { MessageCircleIcon } from "lucide-react"
+import { MENTOR_WHATSAPP, type Student, type Submission } from "../assets/assets"
 import ProjectCard from "../components/ProjectCard"
 import StatusBadge from "../components/StatusBadge"
 import { getReport } from "../helpers"
 
 type Props = {
-  studentId: string
+  student: Student
   submissions: Submission[]
 }
 
 // Read only: this page has no buttons or forms that change anything
-const ParentView = ({ studentId, submissions }: Props) => {
-  const student = students.find((s) => s.id === studentId)
-  if (!student) return null
-
-  const report = getReport(studentId, submissions)
+const ParentView = ({ student, submissions }: Props) => {
+  const report = getReport(student.id, submissions)
   const firstName = student.name.split(" ")[0]
+  const message = encodeURIComponent(`Hello, I am the parent of ${student.name}. I would like to talk about how ${firstName} is doing.`)
   const toCatchUp = [...report.toFix, ...report.late]
   const projects = report.rows.filter((row) => row.submission)
   const classes = report.rows.filter((row) => row.attended !== undefined)
 
   return (
     <div className="stack">
-      <div>
-        <h1>How {firstName} is doing</h1>
-        <p className="muted">Grade {student.grade}, {student.school}</p>
+      <div className="row between">
+        <div>
+          <h1>How {firstName} is doing</h1>
+          <p className="muted">Grade {student.grade}, {student.school}</p>
+        </div>
+        <a href={`https://wa.me/${MENTOR_WHATSAPP}?text=${message}`} target="_blank" rel="noreferrer" className="btn btn-outline">
+          <MessageCircleIcon className="size-4"/> Talk to {firstName}'s mentor
+        </a>
       </div>
 
       <section className="card card-next stack">

@@ -1,35 +1,49 @@
+import { useState } from "react"
 import { Link } from "react-router-dom"
-import { students, type Submission } from "../assets/assets"
+import type { Student, Submission } from "../assets/assets"
+import ProfileForm from "../components/ProfileForm"
 import ProjectCard from "../components/ProjectCard"
 import { getReport } from "../helpers"
 
 type Props = {
-  studentId: string
+  student: Student
   submissions: Submission[]
+  onSave: (student: Student) => void
 }
 
-const Profile = ({ studentId, submissions }: Props) => {
-  const student = students.find((s) => s.id === studentId)
-  if (!student) return null
+const Profile = ({ student, submissions, onSave }: Props) => {
+  // The first visit opens the form. After that, the Edit button does.
+  const [editing, setEditing] = useState(!student.profileMade)
 
-  const projects = getReport(studentId, submissions).rows.filter((row) => row.submission)
-  const initials = student.name.split(" ").map((word) => word[0]).join("")
+  const projects = getReport(student.id, submissions).rows.filter((row) => row.submission)
+  const initials = student.name.split(/\s+/).slice(0, 2).map((word) => word[0]).join("")
 
   return (
     <div className="stack">
-      <section className="card flex items-center gap-4">
-        <span className="avatar avatar-large">{initials}</span>
-        <div>
-          <h1>{student.name}</h1>
-          <p className="muted">Grade {student.grade}, {student.school}</p>
-          {student.bio && <p className="mt-2">{student.bio}</p>}
-          <div className="flex flex-wrap gap-2 mt-3">
-            {student.interests.map((interest) => (
-              <span key={interest} className="badge badge-purple">{interest}</span>
-            ))}
+      {editing ? (
+        <section className="card stack">
+          <div>
+            <h1>{student.profileMade ? "Edit your profile" : "Make your profile"}</h1>
+            {!student.profileMade && <p className="muted">We filled in what we know. Change anything you like.</p>}
           </div>
-        </div>
-      </section>
+          <ProfileForm student={student} onSave={(profile) => { onSave(profile); setEditing(false) }} />
+        </section>
+      ) : (
+        <section className="card flex items-center gap-4">
+          <span className="avatar avatar-large">{initials}</span>
+          <div>
+            <h1>{student.name}</h1>
+            <p className="muted">Grade {student.grade}, {student.school}</p>
+            {student.bio && <p className="mt-2">{student.bio}</p>}
+            <div className="flex flex-wrap gap-2 mt-3">
+              {student.interests.map((interest) => (
+                <span key={interest} className="badge badge-purple">{interest}</span>
+              ))}
+            </div>
+            <button type="button" className="btn btn-outline mt-4" onClick={() => setEditing(true)}>Edit profile</button>
+          </div>
+        </section>
+      )}
 
       <h2 className="mt-4">My projects ({projects.length})</h2>
       {projects.length === 0 && (

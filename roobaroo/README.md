@@ -42,7 +42,7 @@ Anyone who opens a page for another role goes back to Home.
 assets.ts (sample data) -> App.tsx -> pages
                               ^         |
                               +---------+
-                  submit, review or add a link
+                  submit, review, ask for help...
 ```
 
 - `App.tsx` keeps the data and gives it to the pages as props.
@@ -51,7 +51,7 @@ assets.ts (sample data) -> App.tsx -> pages
 
 | Saved in | What | Why |
 |---|---|---|
-| `localStorage` | Projects, and links the admin adds | Shared by every tab |
+| `localStorage` | Projects, profiles, help messages, and links the admin adds | Shared by every tab |
 | `sessionStorage` | Who is logged in | Each tab can have its own login |
 
 To start the demo again, run `localStorage.clear()` in the browser console and refresh.
@@ -60,6 +60,8 @@ To start the demo again, run `localStorage.clear()` in the browser console and r
 
 - **Progress:** approved projects out of 10.
 - **Late:** the due date has passed and nothing was sent.
-- **Needs help:** the student has late work, or work that needs changes.
+- **Needs help:** the student asked for help, has late work, or has work that needs changes.
 - **Do this next:** work to fix first, then late work, then the next one due.
+- **Help message:** clears when the student sends that project, taps "I fixed it", or the admin marks them as helped.
+- **Profile:** the form opens on the first visit. After that, there is an Edit button.
 - **Sending again:** replaces the old project and puts it back in review.

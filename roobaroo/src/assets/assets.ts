@@ -27,6 +27,7 @@ export type Student = {
   school: string
   bio: string
   interests: string[]
+  profileMade?: boolean // true once the student has saved their profile
 }
 
 export type Material = {
@@ -54,6 +55,14 @@ export type AddedLink = {
   type: 'class' | 'recording' | Material['type']
   title: string // only used for materials
   url: string
+}
+
+// What a stuck student said to their mentor, and the mentor's tip
+export type HelpRequest = {
+  studentId: string
+  moduleId?: string
+  text: string // empty if the mentor wrote first
+  reply?: string
 }
 
 export type Attendance = {
@@ -89,6 +98,19 @@ const daysFromToday = (days: number, hour: number, minute = 0): string => {
 const SAMPLE_CLASS_URL = 'https://zoom.us/test'
 const SAMPLE_RECORDING_URL = 'https://www.youtube.com/watch?v=aircAruvnKk'
 const SAMPLE_PROJECT_URL = 'https://teachablemachine.withgoogle.com/'
+
+// The mentor's WhatsApp number with country code, digits only.
+// While it is empty, WhatsApp asks the parent who to send the message to.
+export const MENTOR_WHATSAPP = ''
+
+/* ---------- Quick fixes in the "Stuck? Say it" helper ---------- */
+
+export const exampleQuestions = [
+  { question: 'I don\'t know where to start', tip: 'Read only the first sentence of the brief and do just that part. Then come back for the next one.' },
+  { question: 'My model gets it wrong', tip: 'Add more photos of the thing it gets wrong. Change the light, the angle and the background, then train it again.' },
+  { question: 'What do I write in the note?', tip: 'Two lines are enough. Say what your project does, then one thing it still gets wrong.' },
+  { question: 'My link does not open', tip: 'Open your project, press Share and choose "Anyone with the link". Then test the link in a private window.' },
+]
 
 /* ---------- Logins (demo only) ---------- */
 

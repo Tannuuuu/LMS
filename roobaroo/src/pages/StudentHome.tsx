@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom"
-import { modules, students, type AddedLink, type Submission } from "../assets/assets"
+import { modules, type AddedLink, type Student, type Submission } from "../assets/assets"
 import StatusBadge from "../components/StatusBadge"
 import { formatDate, getReport, isClassOver, withLinks, type ModuleRow } from "../helpers"
 
 type Props = {
-  studentId: string
+  student: Student
   submissions: Submission[]
   links: AddedLink[]
 }
@@ -16,14 +16,13 @@ const nextMessage = (row: ModuleRow) => {
   return `Due ${formatDate(row.module.assignment!.dueAt)}`
 }
 
-const StudentHome = ({ studentId, submissions, links }: Props) => {
-  const student = students.find((s) => s.id === studentId)
-  const report = getReport(studentId, submissions)
+const StudentHome = ({ student, submissions, links }: Props) => {
+  const report = getReport(student.id, submissions)
   const nextClass = modules.map((m) => withLinks(m, links)).find((m) => m.liveClass.joinUrl && !isClassOver(m.liveClass))
 
   return (
     <div className="stack">
-      <h1>Hi {student?.name.split(" ")[0]}</h1>
+      <h1>Hi {student.name.split(" ")[0]}</h1>
 
       {report.next ? (
         <section className="card card-next stack">

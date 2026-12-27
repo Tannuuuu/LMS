@@ -1,25 +1,36 @@
-import { modules, students, type AddedLink, type Submission } from "../assets/assets"
+import { modules, type AddedLink, type HelpRequest, type Student, type Submission } from "../assets/assets"
 import AddLinkForm from "../components/AddLinkForm"
+import GuideForm from "../components/GuideForm"
 import ProjectCard from "../components/ProjectCard"
 import ReviewForm from "../components/ReviewForm"
 import { getReport, type ModuleRow } from "../helpers"
 
 type Props = {
+  students: Student[]
+  helpRequests: HelpRequest[]
   submissions: Submission[]
   onReview: (submissionId: string, status: "approved" | "changes_requested", feedback: string) => void
   onAddLink: (link: AddedLink) => void
+  onGuide: (studentId: string, moduleId: string | undefined, reply: string) => void
+  onHelped: (studentId: string) => void
 }
 
 // Example: "Module 1, Module 2"
 const moduleNames = (rows: ModuleRow[]) => rows.map((row) => `Module ${row.module.number}`).join(", ")
 
-const AdminPanel = ({ submissions, onReview, onAddLink }: Props) => {
-  const everyone = students.map((student) => ({ student, report: getReport(student.id, submissions) }))
+const AdminPanel = ({ students, submissions, helpRequests, onReview, onAddLink, onGuide, onHelped }: Props) => {
+  const everyone = students.map((student) => {
+    const report = getReport(student.id, submissions)
+    const help = helpRequests.find((h) => h.studentId === student.id)
+    const waiting = !!help && !help.reply // asked, but no tip sent yet
+    return { student, report, help, waiting, needsHelp: waiting || report.needsHelp }
+  })
 
-  // Most late projects first. If that is equal, most missed classes first.
-  const needsHelp = everyone
-    .filter(({ report }) => report.needsHelp)
+  // Students waiting for a tip come first, then most late projects, then most missed classes.
+  const helpList = everyone
+    .filter((s) => s.needsHelp)
     .sort((a, b) =>
+      Number(b.waiting) - Number(a.waiting) ||
       b.report.late.length - a.report.late.length ||
       b.report.missedClasses.length - a.report.missedClasses.length
     )
@@ -33,9 +44,9 @@ const AdminPanel = ({ submissions, onReview, onAddLink }: Props) => {
     <div className="stack">
       <h1>Who needs help today?</h1>
 
-      {needsHelp.length === 0 && <p className="card empty">Everyone is on track.</p>}
+      {helpList.length === 0 && <p className="card empty">Everyone is on track.</p>}
       <div className="grid grid-3">
-        {needsHelp.map(({ student, report }) => (
+        {helpList.map(({ student, report, help, waiting }) => (
           <section key={student.id} className="card stack content-start">
             <div>
               <h2>{student.name}</h2>
@@ -52,6 +63,20 @@ const AdminPanel = ({ submissions, onReview, onAddLink }: Props) => {
                 <li><span className="badge">Missed class</span> {moduleNames(report.missedClasses)}</li>
               )}
             </ul>
+            {help?.text && (
+              <div className="feedback">
+                <p className="small font-semibold">
+                  Stuck{help.moduleId && ` on Module ${modules.find((m) => m.id === help.moduleId)?.number}`}
+                </p>
+                <p className="wrap-anywhere">{help.text}</p>
+              </div>
+            )}
+            {help?.reply && <p className="small muted wrap-anywhere">Your last tip: {help.reply}</p>}
+            <div className="row">
+              <GuideForm id={student.id} firstName={student.name.split(" ")[0]}
+                onSend={(tip) => onGuide(student.id, report.next?.module.id, tip)} />
+              {waiting && <button type="button" className="btn btn-outline" onClick={() => onHelped(student.id)}>Mark as helped</button>}
+            </div>
           </section>
         ))}
       </div>
@@ -77,7 +102,7 @@ const AdminPanel = ({ submissions, onReview, onAddLink }: Props) => {
             <tr><th>Student</th><th>Projects approved</th><th>Classes attended</th><th>Status</th></tr>
           </thead>
           <tbody>
-            {everyone.map(({ student, report }) => (
+            {everyone.map(({ student, report, needsHelp }) => (
               <tr key={student.id}>
                 <td className="font-semibold">{student.name}</td>
                 <td data-label="Projects approved">
@@ -90,7 +115,7 @@ const AdminPanel = ({ submissions, onReview, onAddLink }: Props) => {
                   {report.attendedClasses.length} of {report.attendedClasses.length + report.missedClasses.length}
                 </td>
                 <td data-label="Status">
-                  {report.needsHelp
+                  {needsHelp
                     ? <span className="badge badge-red">Needs help</span>
                     : <span className="badge badge-green">On track</span>}
                 </td>

@@ -88,7 +88,7 @@ const ModulePage = ({ studentId, submissions, links, onSubmit }: Props) => {
                 allowFullScreen
               />
             )}
-            <a href={recordingUrl} target="_blank" rel="noreferrer" className="justify-self-start">Open the recording in a new tab</a>
+            <a href={recordingUrl} target="_blank" rel="noreferrer" className="justify-self-start py-2">Open the recording in a new tab</a>
           </>
         ) : (
           <p className="muted">The recording will appear here after class.</p>
