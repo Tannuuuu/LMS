@@ -8,7 +8,7 @@ A small LMS for a live online AI camp for students in Grades 8 to 12. It keeps o
 |---|---|---|
 | Student | What do I do next? | See all 10 modules, join class, open materials, watch recordings, send a project, make a profile, ask for help |
 | Parent | Is my child on track? | See their own child's progress, classes, projects and feedback (view only), and message the mentor on WhatsApp |
-| Admin | Who needs help today? | Spot late work and missed classes, review projects, add class links, materials and recordings |
+| Admin | Who needs help today? | Spot late work and missed classes, review projects, see all module content, add class links, materials and recordings |
 
 ## The main flow
 

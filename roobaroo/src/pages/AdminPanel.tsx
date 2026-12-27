@@ -1,5 +1,4 @@
-import { modules, type AddedLink, type HelpRequest, type Student, type Submission } from "../assets/assets"
-import AddLinkForm from "../components/AddLinkForm"
+import { modules, type HelpRequest, type Student, type Submission } from "../assets/assets"
 import GuideForm from "../components/GuideForm"
 import ProjectCard from "../components/ProjectCard"
 import ReviewForm from "../components/ReviewForm"
@@ -10,7 +9,6 @@ type Props = {
   helpRequests: HelpRequest[]
   submissions: Submission[]
   onReview: (submissionId: string, status: "approved" | "changes_requested", feedback: string) => void
-  onAddLink: (link: AddedLink) => void
   onGuide: (studentId: string, moduleId: string | undefined, reply: string) => void
   onHelped: (studentId: string) => void
 }
@@ -18,7 +16,7 @@ type Props = {
 // Example: "Module 1, Module 2"
 const moduleNames = (rows: ModuleRow[]) => rows.map((row) => `Module ${row.module.number}`).join(", ")
 
-const AdminPanel = ({ students, submissions, helpRequests, onReview, onAddLink, onGuide, onHelped }: Props) => {
+const AdminPanel = ({ students, submissions, helpRequests, onReview, onGuide, onHelped }: Props) => {
   const everyone = students.map((student) => {
     const report = getReport(student.id, submissions)
     const help = helpRequests.find((h) => h.studentId === student.id)
@@ -124,9 +122,6 @@ const AdminPanel = ({ students, submissions, helpRequests, onReview, onAddLink, 
           </tbody>
         </table>
       </div>
-
-      <h2 className="mt-4">Add to a module</h2>
-      <AddLinkForm onAdd={onAddLink} />
     </div>
   )
 }

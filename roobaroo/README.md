@@ -33,6 +33,7 @@ src/
 | `/student/profile` | `Profile` | Student |
 | `/parent` | `ParentView` | Parent |
 | `/admin` | `AdminPanel` | Admin |
+| `/admin/modules` | `AdminModules` | Admin |
 
 Anyone who opens a page for another role goes back to Home.
 

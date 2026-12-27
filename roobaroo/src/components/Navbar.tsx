@@ -29,6 +29,12 @@ const Navbar = ({ user, name, onLoginClick, onLogout }: Props) => {
                 <NavLink to="/student/profile" className={linkStyle}>Profile</NavLink>
               </>
             )}
+            {user.role === "admin" && (
+              <>
+                <NavLink to="/admin" end className={linkStyle}>Home</NavLink>
+                <NavLink to="/admin/modules" className={linkStyle}>Modules</NavLink>
+              </>
+            )}
             <span className="hidden sm:block px-3 text-(--muted)">{name}</span>
             <button type="button" onClick={onLogout} aria-label="Log out" title="Log out" className="p-3 cursor-pointer">
               <LogOutIcon className="size-5"/>

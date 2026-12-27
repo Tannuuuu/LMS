@@ -11,6 +11,7 @@ import ModulePage from "./pages/ModulePage"
 import Profile from "./pages/Profile"
 import ParentView from "./pages/ParentView"
 import AdminPanel from "./pages/AdminPanel"
+import AdminModules from "./pages/AdminModules"
 import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
 import AuthModal from "./components/AuthModal"
@@ -160,7 +161,8 @@ const App = () => {
           <Route path="/student/module/:id" element={only("student", <ModulePage studentId={studentId} submissions={submissions} links={links} onSubmit={submitProject} />)}/>
           <Route path="/student/profile" element={only("student", <Profile student={student!} submissions={submissions} onSave={saveProfile} />)}/>
           <Route path="/parent" element={only("parent", <ParentView student={student!} submissions={submissions} />)}/>
-          <Route path="/admin" element={only("admin", <AdminPanel students={students} submissions={submissions} helpRequests={helpRequests} onReview={reviewProject} onAddLink={addLink} onGuide={guideStudent} onHelped={clearHelp} />)}/>
+          <Route path="/admin" element={only("admin", <AdminPanel students={students} submissions={submissions} helpRequests={helpRequests} onReview={reviewProject} onGuide={guideStudent} onHelped={clearHelp} />)}/>
+          <Route path="/admin/modules" element={only("admin", <AdminModules links={links} onAddLink={addLink} />)}/>
           <Route path="*" element={<Navigate to="/" replace />}/>
         </Routes>
       </main>
