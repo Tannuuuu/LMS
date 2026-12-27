@@ -165,7 +165,7 @@ export const modules: Module[] = [
     materials: [
       { id: 'm3-1', type: 'slides', title: 'Class slides: better prompts', url: 'https://www.promptingguide.ai/' },
       { id: 'm3-2', type: 'notes', title: 'Notes: prompt engineering', url: 'https://en.wikipedia.org/wiki/Prompt_engineering' },
-      { id: 'm3-3', type: 'tool', title: 'Claude', url: 'https://claude.ai/' },
+      { id: 'm3-3', type: 'tool', title: 'Google Gemini (ages 13+)', url: 'https://gemini.google.com/' },
     ],
     recordingUrl: null,
     assignment: {

@@ -34,6 +34,7 @@ const SubmitForm = ({ oldSubmission, onSend }: Props) => {
         <input id="link" type="url" className="input" required placeholder="https://"
           pattern="https?://.+" title="The link should start with https://"
           value={link} onChange={(e) => setLink(e.target.value)} />
+        <p className="small muted">Make sure anyone with the link can open it.</p>
       </div>
       <div className="field">
         <label htmlFor="note">Short note: what did you make?</label>

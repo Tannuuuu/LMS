@@ -38,14 +38,14 @@ const AuthModal = ({ onLogin, onClose }: Props) => {
     <div className="modal-backdrop" onKeyDown={(e) => e.key === "Escape" && onClose()}>
       <div className="modal-card" role="dialog" aria-modal="true" aria-label="Log in">
         <img src="/logo.svg" alt="roobaroo.ai" className="h-8 mx-auto mb-6 mt-2" />
-        <button type="button" onClick={onClose} aria-label="Close" className="absolute top-3 right-3 p-3 rounded-md cursor-pointer">
+        <button type="button" autoFocus onClick={onClose} aria-label="Close" className="absolute top-3 right-3 p-3 rounded-md cursor-pointer">
           <XIcon className="size-5"/>
         </button>
 
         <form onSubmit={handleSubmit} className="stack">
           <div className="field">
             <label htmlFor="email">Email</label>
-            <input id="email" type="email" className="input" autoComplete="username" required autoFocus
+            <input id="email" type="email" className="input" autoComplete="username" required
               value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <div className="field">

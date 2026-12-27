@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react"
 import { Toaster } from "react-hot-toast"
-import { Navigate, Route, Routes, useNavigate } from "react-router-dom"
+import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom"
 import { submissions as sampleSubmissions, users, type AddedLink, type Role, type Submission, type User } from "./assets/assets"
 import Home from "./pages/Home"
 import StudentHome from "./pages/StudentHome"
@@ -28,10 +28,16 @@ const getSavedLinks = (): AddedLink[] => JSON.parse(localStorage.getItem("links"
 
 const App = () => {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [user, setUser] = useState<User | null>(getSavedUser)
   const [showLogin, setShowLogin] = useState(false)
   const [submissions, setSubmissions] = useState<Submission[]>(getSavedSubmissions)
   const [links, setLinks] = useState<AddedLink[]>(getSavedLinks)
+
+  // Start at the top each time a new page opens.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   // When another tab saves work, show it here too.
   useEffect(() => {
@@ -115,6 +121,7 @@ const App = () => {
           <Route path="/student/profile" element={only("student", <Profile studentId={studentId} submissions={submissions} />)}/>
           <Route path="/parent" element={only("parent", <ParentView studentId={studentId} submissions={submissions} />)}/>
           <Route path="/admin" element={only("admin", <AdminPanel submissions={submissions} onReview={reviewProject} onAddLink={addLink} />)}/>
+          <Route path="*" element={<Navigate to="/" replace />}/>
         </Routes>
       </main>
       <Footer />
