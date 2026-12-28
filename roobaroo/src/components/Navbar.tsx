@@ -12,7 +12,7 @@ type Props = {
 const Navbar = ({ user, name, onLoginClick, onLogout }: Props) => {
   // NavLink tells us if its page is the one open now
   const linkStyle = ({ isActive }: { isActive: boolean }) =>
-    `px-3 py-3 font-semibold no-underline ${isActive ? "text-(--purple-dark)" : "text-(--muted)"}`
+    `nav-link ${isActive ? "active" : ""}`
 
   return (
     <header className="bg-white border-b border-(--border)">
@@ -22,7 +22,7 @@ const Navbar = ({ user, name, onLoginClick, onLogout }: Props) => {
         </Link>
 
         {user ? (
-          <nav className="flex items-center">
+          <nav className="flex items-center gap-1">
             {user.role === "student" && (
               <>
                 <NavLink to="/student" end className={linkStyle}>Home</NavLink>
@@ -37,11 +37,11 @@ const Navbar = ({ user, name, onLoginClick, onLogout }: Props) => {
             )}
             <span className="hidden sm:block px-3 text-(--muted)">{name}</span>
             <button type="button" onClick={onLogout} aria-label="Log out" title="Log out" className="p-3 cursor-pointer">
-              <LogOutIcon className="size-5"/>
+              <LogOutIcon className="size-4.5"/>
             </button>
           </nav>
         ) : (
-          <button type="button" onClick={onLoginClick} className="btn">Log in</button>
+          <button type="button" onClick={onLoginClick} className="btn btn-outline">Log in</button>
         )}
       </div>
     </header>

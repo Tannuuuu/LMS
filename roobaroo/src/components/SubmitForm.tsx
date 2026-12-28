@@ -19,7 +19,7 @@ const SubmitForm = ({ oldSubmission, onSend }: Props) => {
       return
     }
     onSend(title.trim(), link.trim(), note.trim())
-    toast.success("Project sent!")
+    toast.success("Project sent")
   }
 
   return (
@@ -41,7 +41,7 @@ const SubmitForm = ({ oldSubmission, onSend }: Props) => {
         <textarea id="note" className="input" required maxLength={400}
           value={note} onChange={(e) => setNote(e.target.value)} />
       </div>
-      <button type="submit" className="btn">{oldSubmission ? "Send again" : "Send my project"}</button>
+      <button type="submit" className="btn sm:justify-self-start">{oldSubmission ? "Send again" : "Send my project"}</button>
     </form>
   )
 }

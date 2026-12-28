@@ -85,7 +85,7 @@ const StuckHelper = ({ student, nextModule, request, onAsk, onSolved }: Props) =
       {open && (
         <section aria-label="Help with your project" className="helper stack" onKeyDown={(e) => e.key === "Escape" && close()}>
           <button type="button" onClick={close} aria-label="Close help" className="absolute top-2 right-2 p-3 cursor-pointer">
-            <XIcon className="size-5"/>
+            <XIcon className="size-4.5"/>
           </button>
 
           {request?.reply ? (

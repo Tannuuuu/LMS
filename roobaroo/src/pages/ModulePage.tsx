@@ -38,7 +38,7 @@ const ModulePage = ({ studentId, submissions, links, onSubmit }: Props) => {
 
   return (
     <div className="stack">
-      <Link to="/student" className="py-2 justify-self-start font-semibold">Back to my modules</Link>
+      <Link to="/student" className="py-2 justify-self-start">Back to my modules</Link>
 
       <div className="row between">
         <div>
@@ -55,7 +55,7 @@ const ModulePage = ({ studentId, submissions, links, onSubmit }: Props) => {
           <h2>Live class</h2>
           <p>{formatDate(liveClass.startsAt)} ({liveClass.durationMinutes} minutes)</p>
           {!isClassOver(liveClass) && liveClass.joinUrl && (
-            <a href={liveClass.joinUrl} target="_blank" rel="noreferrer" className="btn justify-self-start">Join class</a>
+            <a href={liveClass.joinUrl} target="_blank" rel="noreferrer" className="btn btn-outline justify-self-start">Join class</a>
           )}
           {attended === true && <p className="muted">You were in this class.</p>}
           {attended === false && <p className="muted">You missed this class. Watch the recording to catch up.</p>}
@@ -99,7 +99,7 @@ const ModulePage = ({ studentId, submissions, links, onSubmit }: Props) => {
         <div className="card stack">
           <h2>Your project: {assignment.title}</h2>
           <p>{assignment.brief}</p>
-          <p className="font-semibold">Due {formatDate(assignment.dueAt)}</p>
+          <p className="font-medium text-(--text)">Due {formatDate(assignment.dueAt)}</p>
         </div>
 
         {submission && <ProjectCard submission={submission} moduleName="What you sent" />}

@@ -61,7 +61,7 @@ const ProfileForm = ({ student, onSave }: Props) => {
         <input id="interests" className="input" maxLength={80} placeholder="Music, cricket, drawing" value={interests} onChange={(e) => setInterests(e.target.value)} />
         <p className="small muted">Put a comma between each one.</p>
       </div>
-      <button type="submit" className="btn">Save my profile</button>
+      <button type="submit" className="btn sm:justify-self-start">Save my profile</button>
     </form>
   )
 }

@@ -20,15 +20,16 @@ const AdminModules = ({ links, onAddLink }: Props) => {
       <h2>Add to a module</h2>
       <AddLinkForm onAdd={onAddLink} />
 
-      <h2 className="mt-4">All modules</h2>
+      <h2 className="mt-6">All modules</h2>
+      <div className="list">
       {allModules.map(({ id, number, title, isOpen, liveClass, materials, recordingUrl, assignment }) => (
         // details opens and closes by itself, so it needs no state
-        <details key={id} className="card group">
+        <details key={id} className="list-item group">
           <summary className="flex items-center gap-3 cursor-pointer">
             <span className="module-number">{number}</span>
-            <span className="flex-1 min-w-0 font-semibold">{title}</span>
+            <span className="flex-1 min-w-0 font-medium">{title}</span>
             {!isOpen && <span className="badge">Coming soon</span>}
-            <ChevronDownIcon className="size-5 shrink-0 group-open:rotate-180" />
+            <ChevronDownIcon className="size-4.5 shrink-0 group-open:rotate-180" />
           </summary>
 
           <div className="stack mt-4">
@@ -45,7 +46,7 @@ const AdminModules = ({ links, onAddLink }: Props) => {
                   {materials.map((material) => (
                     <a key={material.id} href={material.url} target="_blank" rel="noreferrer" className="material">
                       <span className="flex-1 min-w-0">{material.title}</span>
-                      <span className="badge badge-purple capitalize">{material.type}</span>
+                      <span className="badge capitalize">{material.type}</span>
                     </a>
                   ))}
                 </div>
@@ -69,6 +70,7 @@ const AdminModules = ({ links, onAddLink }: Props) => {
           </div>
         </details>
       ))}
+      </div>
     </div>
   )
 }

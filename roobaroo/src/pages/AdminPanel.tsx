@@ -1,6 +1,7 @@
 import { modules, type HelpRequest, type Student, type Submission } from "../assets/assets"
 import GuideForm from "../components/GuideForm"
 import ProjectCard from "../components/ProjectCard"
+import ProjectStrip from "../components/ProjectStrip"
 import ReviewForm from "../components/ReviewForm"
 import { getReport, type ModuleRow } from "../helpers"
 
@@ -44,7 +45,7 @@ const AdminPanel = ({ students, submissions, helpRequests, onReview, onGuide, on
 
       {helpList.length === 0 && <p className="card empty">Everyone is on track.</p>}
       <div className="grid grid-3">
-        {helpList.map(({ student, report, help, waiting }) => (
+        {helpList.map(({ student, report, help, waiting }, i) => (
           <section key={student.id} className="card stack content-start">
             <div>
               <h2>{student.name}</h2>
@@ -52,18 +53,18 @@ const AdminPanel = ({ students, submissions, helpRequests, onReview, onGuide, on
             </div>
             <ul className="grid gap-2">
               {report.late.length > 0 && (
-                <li><span className="badge badge-red">Late</span> {moduleNames(report.late)}</li>
+                <li className="reason"><span className="badge badge-red">Late</span> {moduleNames(report.late)}</li>
               )}
               {report.toFix.length > 0 && (
-                <li><span className="badge badge-amber">Needs changes</span> {moduleNames(report.toFix)}</li>
+                <li className="reason"><span className="badge badge-amber">Needs changes</span> {moduleNames(report.toFix)}</li>
               )}
               {report.missedClasses.length > 0 && (
-                <li><span className="badge">Missed class</span> {moduleNames(report.missedClasses)}</li>
+                <li className="reason"><span className="badge badge-grey">Missed class</span> {moduleNames(report.missedClasses)}</li>
               )}
             </ul>
             {help?.text && (
               <div className="feedback">
-                <p className="small font-semibold">
+                <p className="small muted">
                   Stuck{help.moduleId && ` on Module ${modules.find((m) => m.id === help.moduleId)?.number}`}
                 </p>
                 <p className="wrap-anywhere">{help.text}</p>
@@ -71,7 +72,7 @@ const AdminPanel = ({ students, submissions, helpRequests, onReview, onGuide, on
             )}
             {help?.reply && <p className="small muted wrap-anywhere">Your last tip: {help.reply}</p>}
             <div className="row">
-              <GuideForm id={student.id} firstName={student.name.split(" ")[0]}
+              <GuideForm id={student.id} firstName={student.name.split(" ")[0]} urgent={i === 0}
                 onSend={(tip) => onGuide(student.id, report.next?.module.id, tip)} />
               {waiting && <button type="button" className="btn btn-outline" onClick={() => onHelped(student.id)}>Mark as helped</button>}
             </div>
@@ -79,7 +80,7 @@ const AdminPanel = ({ students, submissions, helpRequests, onReview, onGuide, on
         ))}
       </div>
 
-      <h2 className="mt-4">Work to review ({toReview.length})</h2>
+      <h2 className="mt-6">Work to review ({toReview.length})</h2>
       {toReview.length === 0 && <p className="card empty">Nothing to review right now.</p>}
       <div className="grid grid-2">
         {toReview.map((submission) => {
@@ -93,7 +94,7 @@ const AdminPanel = ({ students, submissions, helpRequests, onReview, onGuide, on
         })}
       </div>
 
-      <h2 className="mt-4">All students</h2>
+      <h2 className="mt-6">All students</h2>
       <div className="card">
         <table className="table">
           <thead>
@@ -102,10 +103,10 @@ const AdminPanel = ({ students, submissions, helpRequests, onReview, onGuide, on
           <tbody>
             {everyone.map(({ student, report, needsHelp }) => (
               <tr key={student.id}>
-                <td className="font-semibold">{student.name}</td>
+                <td className="font-medium text-(--text)">{student.name}</td>
                 <td data-label="Projects approved">
                   <span className="flex items-center gap-3">
-                    <span className="progress"><span style={{ width: `${report.percent}%` }} /></span>
+                    <ProjectStrip rows={report.rows} />
                     {report.approved.length} of {report.rows.length}
                   </span>
                 </td>

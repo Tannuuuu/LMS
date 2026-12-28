@@ -23,6 +23,10 @@ A small moving orb stays with the student on every page. They tap it and say, or
 
 The orb's look comes from my voice agent, [Oko](https://github.com/Tannuuuu/oko-voiceagent). The quick fixes are written by hand, not by AI. Voice uses the browser's own speech to text, and some browsers send the audio to their servers for that.
 
+## Design
+
+The login characters are drawn for this project. The idea of characters that watch you type comes from a login concept by [Kayak Studio](https://dribbble.com/shots/26557003--Login-Page-Concept-With-a-Touch-of-Animation) on Dribbble.
+
 ## Try it
 
 You need [Node.js](https://nodejs.org) 22.12 or newer.

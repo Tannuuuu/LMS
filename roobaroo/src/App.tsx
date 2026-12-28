@@ -150,7 +150,7 @@ const App = () => {
     user?.role === role ? page : <Navigate to="/" replace />
 
   return (
-    <div className="flex flex-col min-h-screen font-urbanist">
+    <div className="flex flex-col min-h-screen overflow-x-clip">
       <Toaster position="bottom-right"/>
       {showLogin && <AuthModal onLogin={login} onClose={() => setShowLogin(false)} />}
       <Navbar user={user} name={isStudent ? student?.name : user?.name} onLoginClick={() => setShowLogin(true)} onLogout={logout} />

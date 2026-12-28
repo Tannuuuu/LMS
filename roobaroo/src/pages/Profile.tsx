@@ -37,7 +37,7 @@ const Profile = ({ student, submissions, onSave }: Props) => {
             {student.bio && <p className="mt-2">{student.bio}</p>}
             <div className="flex flex-wrap gap-2 mt-3">
               {student.interests.map((interest) => (
-                <span key={interest} className="badge badge-purple">{interest}</span>
+                <span key={interest} className="tag">{interest}</span>
               ))}
             </div>
             <button type="button" className="btn btn-outline mt-4" onClick={() => setEditing(true)}>Edit profile</button>
@@ -45,7 +45,7 @@ const Profile = ({ student, submissions, onSave }: Props) => {
         </section>
       )}
 
-      <h2 className="mt-4">My projects ({projects.length})</h2>
+      <h2 className="mt-6">My projects ({projects.length})</h2>
       {projects.length === 0 && (
         <div className="card empty">
           <p className="mb-4">Your projects will show up here once you send one.</p>

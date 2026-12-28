@@ -1,6 +1,7 @@
 import { MessageCircleIcon } from "lucide-react"
 import { MENTOR_WHATSAPP, type Student, type Submission } from "../assets/assets"
 import ProjectCard from "../components/ProjectCard"
+import ProjectStrip from "../components/ProjectStrip"
 import StatusBadge from "../components/StatusBadge"
 import { getReport } from "../helpers"
 
@@ -50,16 +51,16 @@ const ParentView = ({ student, submissions }: Props) => {
         )}
       </section>
 
-      <div className="grid grid-2">
+      <div className="grid grid-wide">
         <section className="card">
           <p className="stat-label">Progress</p>
-          <p className="stat-value mb-3">{report.approved.length} of {report.rows.length} projects approved</p>
-          <div className="progress"><span style={{ width: `${report.percent}%` }} /></div>
+          <p className="stat-value mt-1 mb-4">{report.approved.length} of {report.rows.length} <span className="stat-unit">projects approved</span></p>
+          <ProjectStrip rows={report.rows} legend />
         </section>
 
         <section className="card">
           <p className="stat-label">Live classes</p>
-          <p className="stat-value mb-3">{report.attendedClasses.length} of {classes.length} attended</p>
+          <p className="stat-value mt-1 mb-3">{report.attendedClasses.length} of {classes.length} <span className="stat-unit">attended</span></p>
           {classes.map(({ module, attended }) => (
             <div key={module.id} className="row between py-1">
               <span>{module.title}</span>
@@ -69,7 +70,7 @@ const ParentView = ({ student, submissions }: Props) => {
         </section>
       </div>
 
-      <h2 className="mt-4">Projects and feedback ({projects.length})</h2>
+      <h2 className="mt-6">Projects and feedback ({projects.length})</h2>
       {projects.length === 0 && <div className="card empty">{firstName} has not sent a project yet.</div>}
       <div className="grid grid-2">
         {projects.map(({ module, submission }) => (

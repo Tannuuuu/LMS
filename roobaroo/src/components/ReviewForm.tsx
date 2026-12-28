@@ -27,8 +27,8 @@ const ReviewForm = ({ id, onReview }: Props) => {
           value={feedback} onChange={(e) => setFeedback(e.target.value)} />
       </div>
       <div className="row">
-        <button type="button" className="btn" onClick={() => send("approved")}>Approve</button>
-        <button type="button" className="btn btn-outline" onClick={() => send("changes_requested")}>Ask for changes</button>
+        <button type="button" className="btn btn-outline" onClick={() => send("approved")}>Approve</button>
+        <button type="button" className="btn btn-quiet" onClick={() => send("changes_requested")}>Ask for changes</button>
       </div>
     </div>
   )

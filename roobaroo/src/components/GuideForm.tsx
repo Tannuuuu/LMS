@@ -4,16 +4,17 @@ import toast from "react-hot-toast"
 type Props = {
   id: string // keeps the label tied to its own text box
   firstName: string
+  urgent?: boolean // the first student on the list gets the purple button
   onSend: (tip: string) => void
 }
 
 // Starts as one button. Pressing it opens a small box for the mentor's tip.
-const GuideForm = ({ id, firstName, onSend }: Props) => {
+const GuideForm = ({ id, firstName, urgent, onSend }: Props) => {
   const [open, setOpen] = useState(false)
   const [tip, setTip] = useState("")
 
   if (!open) {
-    return <button type="button" className="btn" onClick={() => setOpen(true)}>Guide {firstName}</button>
+    return <button type="button" className={`btn ${urgent ? "" : "btn-outline"}`} onClick={() => setOpen(true)}>Guide {firstName}</button>
   }
 
   const send = () => {

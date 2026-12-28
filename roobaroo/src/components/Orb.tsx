@@ -15,7 +15,7 @@ const moods = {
 const corners = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`
 const ball = `
 precision highp float;
-uniform vec2 res; uniform float time; uniform float amp; uniform float lvl;
+uniform vec2 res; uniform float time; uniform float amp;
 uniform vec3 base; uniform vec3 deep;
 vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
 vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
@@ -40,7 +40,7 @@ float snoise(vec3 v){
 float map(vec3 p){
   float n = snoise(p*1.05 + vec3(0.0, time*0.5, time*0.3))*0.75
           + snoise(p*2.1 - vec3(time*0.4, 0.0, time*0.35))*0.25;
-  return length(p) - (0.92 + lvl*0.10) - n*amp;
+  return length(p) - 0.92 - n*amp;
 }
 vec3 nrm(vec3 p){ vec2 e=vec2(0.002,0.0);
   return normalize(vec3(map(p+e.xyy)-map(p-e.xyy), map(p+e.yxy)-map(p-e.yxy), map(p+e.yyx)-map(p-e.yyx))); }
@@ -64,7 +64,8 @@ void main(){
   gl_FragColor=vec4(col, 1.0);
 }`
 
-const startDrawing = (gl: WebGLRenderingContext) => {
+// Preparing the program takes a second or two the first time, so the browser does it in the background.
+const prepare = (gl: WebGLRenderingContext) => {
   const program = gl.createProgram()
   for (const [type, code] of [[gl.VERTEX_SHADER, corners], [gl.FRAGMENT_SHADER, ball]] as const) {
     const shader = gl.createShader(type)!
@@ -73,13 +74,18 @@ const startDrawing = (gl: WebGLRenderingContext) => {
     gl.attachShader(program, shader)
   }
   gl.linkProgram(program)
+  return program
+}
+
+const startDrawing = (gl: WebGLRenderingContext, program: WebGLProgram) => {
   gl.useProgram(program)
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
   const corner = gl.getAttribLocation(program, "p")
   gl.enableVertexAttribArray(corner)
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0)
-  return (name: string) => gl.getUniformLocation(program, name)
+  const slot = (name: string) => gl.getUniformLocation(program, name)
+  return { res: slot("res"), time: slot("time"), amp: slot("amp"), base: slot("base"), deep: slot("deep") }
 }
 
 const Orb = ({ mood }: { mood: OrbMood }) => {
@@ -94,8 +100,9 @@ const Orb = ({ mood }: { mood: OrbMood }) => {
     const canvas = canvasRef.current!
     const gl = canvas.getContext("webgl", { premultipliedAlpha: false })
     if (!gl) return // very old browser: the plain CSS ball shows instead
-    const slot = startDrawing(gl)
-    const slots = { res: slot("res"), time: slot("time"), amp: slot("amp"), lvl: slot("lvl"), base: slot("base"), deep: slot("deep") }
+    const background = gl.getExtension("KHR_parallel_shader_compile")
+    const program = prepare(gl)
+    let slots: ReturnType<typeof startDrawing>
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
     // Start as idle, then move a little closer to the current mood in every frame
@@ -119,18 +126,27 @@ const Orb = ({ mood }: { mood: OrbMood }) => {
       gl.viewport(0, 0, canvas.width, canvas.height)
       gl.uniform1f(slots.time, now.time)
       gl.uniform1f(slots.amp, now.wobble)
-      gl.uniform1f(slots.lvl, 0)
       gl.uniform3fv(slots.base, now.light)
       gl.uniform3fv(slots.deep, now.dark)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       frame = requestAnimationFrame(draw)
     }
-    canvas.classList.remove("orb-plain")
-    frame = requestAnimationFrame(draw)
+
+    // Check once per frame if the program is ready. Until then, the plain CSS ball shows.
+    const wait = () => {
+      if (background && !gl.getProgramParameter(program, background.COMPLETION_STATUS_KHR)) {
+        frame = requestAnimationFrame(wait)
+        return
+      }
+      slots = startDrawing(gl, program)
+      canvas.classList.remove("orb-plain")
+      frame = requestAnimationFrame(draw)
+    }
+    frame = requestAnimationFrame(wait)
     return () => cancelAnimationFrame(frame) // stop when the student logs out
   }, [])
 
-  return <canvas ref={canvasRef} width={144} height={144} className="orb-plain size-12 sm:size-18 rounded-full" aria-hidden="true" />
+  return <canvas ref={canvasRef} width={144} height={144} className="orb-plain size-10 min-[1240px]:size-18 rounded-full" aria-hidden="true" />
 }
 
 export default Orb
